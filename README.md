@@ -1,65 +1,69 @@
-## Mark1 Enclosure Control
+# Mark 1 Enclosure Control
+<!-- agent-hint
+covers: what the Mark 1 skill does, how to install it, what to say to it, and its two settings
+source: __init__.py, locale/en-US/, pyproject.toml
+generated: no
+verify: python3 docs/check_examples.py
+see: docs/index.md
+-->
 
-An OVOS skill that controls the Mycroft Mark 1 enclosure by voice.
-
-## Description
-
-The Mycroft Mark 1 has a matrix of eyes that can change color and play
-animations. This skill lets you control those eyes and other enclosure
-features by voice, including eye color, brightness, and eye movement
-animations.
-
-Set the eye color to a named color ("blue", "magenta", "teal", and others)
-or to a custom RGB value. See
-[ovos-color-parser](https://github.com/OpenVoiceOS/ovos-color-parser) for
-the full list of supported colors and formats.
+This [OpenVoiceOS](https://github.com/OpenVoiceOS) skill controls the faceplate of a Mycroft Mark 1 by voice. It changes the eye colour and brightness, moves the eyes, and shows mouth animations.
 
 ## Install
 
 ```bash
-pip install ovos-skill-mark1-ctrl
+uv pip install --prerelease=allow ovos-skill-mark1-ctrl ovos-PHAL-plugin-mk1
 ```
 
-## Examples
+Run it in the environment that runs OpenVoiceOS, then restart OpenVoiceOS. The stable release of the skill is older than these pages, so `--prerelease=allow` is necessary.
 
-* "Set your eye color to green"
-* "Set a custom eye color" (you'll be prompted for values)
-* "Dim to 50%"
-* "look up"
-* "look down"
-* "look left"
+The skill needs:
 
-* "look right"
-* "look left and right"
-* "look up and down"
-* "reset enclosure"
+- **A Mycroft Mark 1.** At load, the skill looks for one with [ovos-i2c-detection](https://github.com/OpenVoiceOS/ovos-i2c-detection). The detection uses the `i2cdetect` command (package `i2c-tools`) and reads the faceplate board on `/dev/ttyAMA0`. When it finds no Mark 1, the skill raises an error and does not load.
+- **[ovos-PHAL-plugin-mk1](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-mk1).** The skill only sends bus messages. The plugin moves the faceplate.
 
-* "narrow eyes"
-* "spin eyes"
-* "blink"
-* "blink left"
+The skill needs no network.
 
-* "smile animation"
-* "listen animation"
-* "think animation"
+## What to say
 
-## Entity hints
+| You say | Result | It answers |
+| :--- | :--- | :--- |
+| "set your eye color to green" | green eyes | "Would you like to make this your default eye color?", then "Cool. Check out my eyes." |
+| "set a custom eye color" | asks for red, green and blue values | "My brain is wired to understand colors in R G B." |
+| "set the eye brightness to 50 percent" | brightness at 50 % | "Okay, setting brightness to 50%." |
+| "look up" | eyes look up | "looking up" |
+| "look left and right" | eyes move until you stop them | "left and right, left and right" |
+| "blink the left eye" | the left eye blinks | "so this is what it feels like having low F P S" |
+| "narrow your eyes" | narrow red eyes | "this is my evil face" |
+| "reset your mark 1" | eyes and mouth reset | "this was fun" |
 
-The skill ships `locale/<lang>/color.entity` and `locale/<lang>/brightness.entity`, listing example values ("magenta", "teal", ...; "full", "bright", "half", "dim", "low", "auto", ...) for the `{color}` and `{brightness}` slots. These are hints, not a closed list: a color or brightness word not on the list still fills the slot; listed values simply match with more confidence. `ovos-workshop` (>=9.5.0a1) registers every shipped `.entity` file automatically when the skill's language resources are loaded, so nothing needs to be configured for this.
+The skill has more than one wording for the colour and brightness answers, and picks one at random.
 
-Numeric brightness ("50%", "50 percent") is parsed directly from the utterance by the skill's own code rather than from `brightness.entity`: resource files treat any line starting with `#` as a comment, so the file's leading `#`/`##%`-style placeholder lines never reach the matcher.
+Sentences in other languages work too: "por favor olha para a esquerda" (pt-PT), "regarde sur ta gauche" (fr-FR), "bitte schau nach links" (de-DE). The answers to movement and mouth commands are English in every language.
 
-## Related projects
+The "crazy eyes" animation has a defect that can block every looping animation until a restart. [Animations](docs/voice-commands.md#animations) explains it.
 
-* [ovos-color-parser](https://github.com/OpenVoiceOS/ovos-color-parser): parses the color names and values this skill accepts
-* [ovos-i2c-detection](https://github.com/OpenVoiceOS/ovos-i2c-detection): detects the Mark 1 enclosure hardware this skill controls
+## Settings
 
-## License
+| Key | Default | Effect |
+| :--- | :--- | :--- |
+| `default_eye_color` | not set | A list `[r, g, b]`. The skill sets this colour when it receives `mycroft.ready` or `mycroft.eyes.default`, and on the reset command. It saves the key when you answer "yes" to the default colour question. |
+| `current_eye_color` | not set | The skill saves the last colour that it set. It does not read this key. |
 
-Apache-2.0
+By default, the settings file is `~/.config/mycroft/skills/ovos-skill-mark1-ctrl.openvoiceos/settings.json`.
+
+## Documentation
+
+| Page | What you get there |
+| :--- | :--- |
+| [Voice commands](docs/voice-commands.md) | every intent, the colour and brightness rules, the animations and the languages |
+| [Bus messages](docs/bus-messages.md) | what the skill sends to the faceplate and what it listens for |
+| [Mark 1 hardware](https://openvoiceos.github.io/beta-technical-manual/mark1/) | the faceplate and the enclosure API, in the technical manual |
 
 ## Credits
 
-JarbasAI
+JarbasAI, and Mycroft AI ([Mark 1](https://github.com/MycroftAI/mycroft-mark-1)).
 
-[MycroftAI](https://github.com/MycroftAI/mycroft-mark-1)
+## License
+
+`pyproject.toml` declares Apache-2.0. The [LICENSE](LICENSE) file holds the MIT license text, copyright 2018 Matthew Scholefield.
