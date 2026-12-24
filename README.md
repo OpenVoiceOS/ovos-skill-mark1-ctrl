@@ -48,7 +48,7 @@ The "crazy eyes" animation has a defect that can block every looping animation u
 | Key | Default | Effect |
 | :--- | :--- | :--- |
 | `default_eye_color` | not set | A list `[r, g, b]`. The skill sets this colour when it receives `mycroft.ready` or `mycroft.eyes.default`, and on the reset command. It saves the key when you answer "yes" to the default colour question. |
-| `current_eye_color` | not set | The skill saves the last colour that it set. It does not read this key. |
+| `current_eye_color` | not set | The skill saves the colour that a colour command sets, and also a restored default colour. It does not save the red of "narrow your eyes" or the colours of "crazy eyes". It does not read this key. |
 
 By default, the settings file is `~/.config/mycroft/skills/ovos-skill-mark1-ctrl.openvoiceos/settings.json`.
 
