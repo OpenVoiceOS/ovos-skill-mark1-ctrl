@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.10.4a2](https://github.com/OpenVoiceOS/ovos-skill-mark1-ctrl/tree/0.10.4a2) (2026-12-24)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-mark1-ctrl/compare/0.10.4a1...0.10.4a2)
+
+**Merged pull requests:**
+
+- docs: rewrite the README and add a docs folder [\#110](https://github.com/OpenVoiceOS/ovos-skill-mark1-ctrl/pull/110) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.10.4a1](https://github.com/OpenVoiceOS/ovos-skill-mark1-ctrl/tree/0.10.4a1) (2026-11-16)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-mark1-ctrl/compare/0.10.3a1...0.10.4a1)
@@ -324,15 +332,10 @@
 - updating German translation [\#8](https://github.com/OpenVoiceOS/ovos-skill-mark1-ctrl/pull/8) ([gitlocalize-app[bot]](https://github.com/apps/gitlocalize-app))
 - updating German translation [\#7](https://github.com/OpenVoiceOS/ovos-skill-mark1-ctrl/pull/7) ([gitlocalize-app[bot]](https://github.com/apps/gitlocalize-app))
 - Add Catalan strings [\#6](https://github.com/OpenVoiceOS/ovos-skill-mark1-ctrl/pull/6) ([gitlocalize-app[bot]](https://github.com/apps/gitlocalize-app))
-- Add Catalan strings [\#5](https://github.com/OpenVoiceOS/ovos-skill-mark1-ctrl/pull/5) ([gitlocalize-app[bot]](https://github.com/apps/gitlocalize-app))
 
 ## [0.0.1](https://github.com/OpenVoiceOS/ovos-skill-mark1-ctrl/tree/0.0.1) (2025-02-16)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-mark1-ctrl/compare/fa645d479e4d155c073c71282f2838bf159c8fb9...0.0.1)
-
-**Merged pull requests:**
-
-- Update [\#3](https://github.com/OpenVoiceOS/ovos-skill-mark1-ctrl/pull/3) ([builderjer](https://github.com/builderjer))
 
 
 
