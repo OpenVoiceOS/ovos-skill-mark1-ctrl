@@ -48,7 +48,7 @@ Say "set your eye color to green".
 - **Colour names.** [ovos-color-parser](https://github.com/OpenVoiceOS/ovos-color-parser) reads them in the language of your request.
 - **No colour.** After "change the eye color", the skill asks for one, for example "What color would you like my eyes to be?"
 - **Unknown name.** The skill says "I don't know that color.  If you know the R G B values you can say 'set a custom eye color'." or "That's not a color I'm familiar with."
-- **"default".** This word is not a colour name. "set your eye color to default" does not bring back the saved colour. Say "reset your mark 1".
+- **"default".** This word is not a colour name. "set your eye color to default" does not bring back the saved colour. Say "reset your mark 1". The issue is [ovos-skill-mark1-ctrl#109](https://github.com/OpenVoiceOS/ovos-skill-mark1-ctrl/issues/109).
 
 ## Custom eye colour
 
@@ -76,7 +76,7 @@ The skill reads the value in this way:
 - Without a percent word, a number from 30 to 100 is a percentage.
 - Number words work in the language of your request, for example "fifty".
 
-The skill rejects a value above 100 and a value with no number. It then says "I only understand things like, 'full' or 50%" or "Sorry, I don't understand that brightness.". Words such as "full", "half", "dim" or "auto" are not numbers. The skill rejects them, although one error line suggests "full".
+The skill rejects a value above 100 and a value with no number. It then says "I only understand things like, 'full' or 50%" or "Sorry, I don't understand that brightness.". Words such as "full", "half", "dim" or "auto" are not numbers. The skill rejects them, although one error line suggests "full". The issue is [ovos-skill-mark1-ctrl#108](https://github.com/OpenVoiceOS/ovos-skill-mark1-ctrl/issues/108).
 
 A sentence with no value, such as "make your eyes brighter" or "you're too bright", makes the skill ask for one. There is no relative step. The skill does not save the brightness.
 
@@ -94,7 +94,7 @@ While a loop runs, the mouth does not move with speech. When the loop ends, the 
 - **Reset.** The reset command does not end a loop.
 - **Stop.** The skill's `stop()` method ends a loop. The skill has no `can_stop()` method, so it does not answer the stop poll of ovos-core. When another active skill says that it can stop, that skill gets the stop command. A global stop, such as "stop everything", reaches every skill.
 
-**Defect in crazy eyes.** Each frame is one of 16 actions. The frames that spin, narrow, turn on or turn off the eyes raise a `TypeError`, and the animation thread stops. Most sets of ten frames hold one of these. After this, no loop starts until you restart the skill. The mouth stays still until a stop command. The colour frames send a malformed colour message, and the blink frames send no side.
+**Defect in crazy eyes.** Each frame is one of 16 actions. The frames that spin, narrow, turn on or turn off the eyes raise a `TypeError`, and the animation thread stops. Most sets of ten frames hold one of these. After this, no loop starts until you restart the skill. The mouth stays still until a stop command. The colour frames send a malformed colour message, and the blink frames send no side. The issue is [ovos-skill-mark1-ctrl#107](https://github.com/OpenVoiceOS/ovos-skill-mark1-ctrl/issues/107).
 
 ## Languages
 
