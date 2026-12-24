@@ -31,7 +31,7 @@ This page is for a developer of a faceplate plugin or of the skill. The skill mo
 | `activate_mouth_events` | `enclosure.mouth.events.activate` | none |
 | `deactivate_mouth_events` | `enclosure.mouth.events.deactivate` | none |
 
-A custom colour sends `r`, `g` and `b` as strings, because the answers are text. The crazy eyes animation has a [defect](voice-commands.md#animations) in its colour, blink, spin, narrow, on and off frames.
+A custom colour sends `r`, `g` and `b` as strings, because the answers are text. The crazy eyes animation has a [defect](voice-commands.md#animations) in its colour, blink, spin, narrow, on and off frames. The skill calls `eyes_on` and `eyes_off` only in that animation, and each call fails before it sends a message. A plugin never receives `enclosure.eyes.on` or `enclosure.eyes.off` from this skill.
 
 ## Events the skill listens for
 

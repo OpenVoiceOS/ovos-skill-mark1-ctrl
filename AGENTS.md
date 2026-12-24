@@ -16,14 +16,14 @@ An OpenVoiceOS skill that controls the eyes and the mouth of a Mycroft Mark 1 by
 
 ## Setup and tests
 
-The commands follow `.github/workflows/`. CI installs a wheel, so install again after a source change.
+The commands follow `.github/workflows/`. The install command below is not editable, so install again after a source change.
 
 ```bash
 uv venv
 uv pip install --python .venv/bin/python --prerelease=allow '.[test]'
 .venv/bin/pytest test/unittests      # build-tests.yml, coverage.yml
 .venv/bin/pytest test/end2end        # ovoscope.yml
-ruff check .                         # lint.yml
+uvx ruff@0.15.22 check .             # lint.yml, which pins this release
 python3 docs/check_examples.py       # compares the doc tables with the source
 ```
 
